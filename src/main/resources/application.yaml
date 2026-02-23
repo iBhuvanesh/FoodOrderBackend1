@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: food-ordering-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/sys
+    username: root
+    password: Charanraj@02
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+        use_sql_comments: false
+    open-in-view: false
+
+server:
+  port: 8089
+  servlet:
+    context-path: /api
+
+app:
+  jwt:
+    secret: b66e8b0572a287804cf5cad2930595b7339425e2gbjhaskjsdkfjlqlfnonsxdctyu76912v298c99c9mxkdcakn73246vcd5gfjxxn3
+    expiration-ms: 86400000  # 24 hours in milliseconds
+
+# Logging
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    com.food_ordering_backend: DEBUG
